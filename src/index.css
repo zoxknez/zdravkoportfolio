@@ -1,0 +1,593 @@
+/* ==========================================================================
+   ZDRAVKO RAUKOVIĆ | UEFA A LICENSED COACH
+   ULTRA-PREMIUM DYNAMIC ANIMATIONS & DESIGN SYSTEM
+   ========================================================================== */
+
+:root {
+  --bg-black: #050608;
+  --bg-deep: #090c12;
+  --bg-surface: #10141e;
+  --bg-card: rgba(14, 18, 26, 0.85);
+  --bg-card-hover: rgba(22, 28, 42, 0.95);
+
+  --gold-300: #fae182;
+  --gold-400: #f5d061;
+  --gold-500: #d4af37;
+  --gold-600: #b89025;
+  --gold-700: #8a6712;
+  --gold-gradient: linear-gradient(135deg, #fae182 0%, #d4af37 45%, #aa8218 85%, #6e520a 100%);
+  --gold-glow: 0 0 35px rgba(212, 175, 55, 0.35);
+
+  --emerald-300: #6ee7b7;
+  --emerald-400: #34d399;
+  --emerald-500: #10b981;
+
+  --text-white: #ffffff;
+  --text-silver: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  --border-gold: rgba(212, 175, 55, 0.35);
+  --border-glass: rgba(255, 255, 255, 0.1);
+
+  --font-display: 'Outfit', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background-color: var(--bg-black);
+}
+
+body {
+  background-color: var(--bg-black);
+  color: var(--text-white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image:
+    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(16, 185, 129, 0.06) 0%, transparent 60%),
+    linear-gradient(180deg, #050608 0%, #090c12 30%, #07090f 70%, #050608 100%);
+  background-attachment: fixed;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050608;
+}
+::-webkit-scrollbar-thumb {
+  background: #1c2230;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-500);
+}
+
+/* Layout Utilities */
+.container {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.section-wrapper {
+  padding: 110px 0;
+  position: relative;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.badge-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  letter-spacing: 0.22em;
+  color: var(--gold-300);
+  text-transform: uppercase;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid var(--border-gold);
+  padding: 8px 22px;
+  border-radius: 9999px;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.12;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  max-width: 760px;
+  line-height: 1.65;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.gold-foil {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  text-shadow: 0 0 30px rgba(212, 175, 55, 0.25);
+}
+
+/* Glassmorphism Pro Card */
+.pro-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pro-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.7), transparent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.pro-card:hover {
+  border-color: var(--border-gold);
+  background: var(--bg-card-hover);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.18);
+}
+
+.pro-card:hover::before {
+  opacity: 1;
+}
+
+/* Dynamic Animated Gold Border (for Manifesto box) */
+.animated-gold-border {
+  position: relative;
+  background: rgba(14, 18, 28, 0.95);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+}
+
+.animated-gold-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 26px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.8) 25%,
+    transparent 50%,
+    rgba(16, 185, 129, 0.8) 75%,
+    transparent 100%
+  );
+  animation: rotateBorder 8s linear infinite;
+  z-index: 0;
+}
+
+.animated-gold-border-content {
+  position: relative;
+  background: #090c14;
+  border-radius: 23px;
+  z-index: 1;
+  padding: 44px 40px;
+}
+
+@keyframes rotateBorder {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Radar Scan Pulse Keyframe */
+@keyframes radarSweep {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 0.3; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+.radar-pulse {
+  animation: radarSweep 2.5s ease-in-out infinite;
+}
+
+/* Sound Wave Bars Animation */
+@keyframes waveBar {
+  0%, 100% { height: 4px; }
+  50% { height: 22px; }
+}
+
+.wave-bar {
+  width: 3px;
+  background: var(--gold-400);
+  border-radius: 2px;
+  animation: waveBar 1.2s ease-in-out infinite;
+}
+
+/* Shimmer sweeping effect on stat cards */
+@keyframes shimmerPass {
+  0% { transform: translateX(-150%); }
+  100% { transform: translateX(150%); }
+}
+
+.shimmer-active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  transform: skewX(-20deg) translateX(-150%);
+  animation: shimmerPass 4s infinite;
+  pointer-events: none;
+}
+
+/* Expanding Radar Pulse Ring */
+@keyframes expandSonar {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+.sonar-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  border: 1.5px solid currentColor;
+  animation: expandSonar 2.4s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+  pointer-events: none;
+}
+
+/* Sonar Beacon Dot */
+@keyframes beaconPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.6; }
+}
+
+.beacon-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: beaconPulse 1.8s ease-in-out infinite;
+}
+
+/* Passing Ball Animation for Tactical Card */
+@keyframes passDot {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(22px, -8px); }
+  66% { transform: translate(44px, 4px); }
+  100% { transform: translate(0, 0); }
+}
+
+.tactical-ball {
+  animation: passDot 3.5s ease-in-out infinite;
+}
+
+/* Video Scan Line for Video Analysis Card */
+@keyframes scanLineMove {
+  0% { top: 0%; opacity: 0.8; }
+  100% { top: 100%; opacity: 0.2; }
+}
+
+.video-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #0ea5e9, transparent);
+  animation: scanLineMove 2s linear infinite;
+  pointer-events: none;
+}
+
+/* Animated Flowing Passing Lines on Tactical Board */
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.tactical-passing-line {
+  animation: dashFlow 1.2s linear infinite;
+}
+
+/* Interactive Player Chip */
+.player-chip {
+  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.player-chip:hover {
+  transform: scale(1.15);
+  z-index: 50;
+}
+
+
+
+/* Buttons */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  border-radius: 9999px;
+  background: var(--gold-gradient);
+  color: #06070a;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 35px rgba(212, 175, 55, 0.6);
+  color: #000;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 16px 32px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--gold-500);
+  color: var(--gold-300);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Navbar Buttons */
+.nav-btn-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.nav-btn-glass:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--gold-500);
+  color: var(--gold-300);
+}
+
+.nav-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  background: var(--gold-gradient);
+  border: none;
+  color: #06070a;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);
+  transition: all 0.25s ease;
+}
+
+.nav-btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+}
+
+.nav-btn-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid var(--border-gold);
+  color: var(--gold-300);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.nav-btn-call:hover {
+  background: rgba(212, 175, 55, 0.22);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Dynamic Club Badge Card */
+.club-crest-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  background: rgba(16, 21, 32, 0.85);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-glass);
+  border-radius: 14px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  user-select: none;
+}
+
+.club-crest-card:hover {
+  transform: translateY(-4px) scale(1.03);
+  border-color: var(--gold-500);
+  background: rgba(24, 32, 48, 0.95);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.25);
+}
+
+/* Pitch Turf */
+.pitch-real-turf {
+  width: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    #0c2518 0px,
+    #0c2518 45px,
+    #081c12 45px,
+    #081c12 90px
+  );
+  border: 3px solid rgba(16, 185, 129, 0.4);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    inset 0 0 80px rgba(0, 0, 0, 0.9),
+    0 25px 60px rgba(0, 0, 0, 0.8),
+    0 0 35px rgba(16, 185, 129, 0.15);
+}
+
+/* Modals */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 5, 8, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 992px) {
+  .section-wrapper {
+    padding: 70px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+  .section-wrapper {
+    padding: 55px 0;
+  }
+  .section-header {
+    margin-bottom: 38px;
+  }
+  .section-title {
+    font-size: clamp(1.85rem, 6.5vw, 2.4rem);
+    margin-bottom: 12px;
+  }
+  .section-subtitle {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .pro-card {
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+  .animated-gold-border-content {
+    padding: 24px 16px;
+    border-radius: 18px;
+  }
+  .btn-gold, .btn-ghost {
+    padding: 14px 22px;
+    font-size: 0.88rem;
+  }
+  .badge-tag {
+    font-size: 0.7rem;
+    padding: 6px 16px;
+    letter-spacing: 0.12em;
+    margin-bottom: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 14px;
+  }
+  .pro-card {
+    padding: 20px 15px;
+  }
+  .btn-gold, .btn-ghost {
+    width: 100%;
+    justify-content: center;
+  }
+  .modal-overlay {
+    padding: 10px;
+  }
+}
+
