@@ -48,6 +48,7 @@ export default function TacticalBoard({ data, lang }) {
             return (
               <button
                 key={f.id}
+                className="formation-pill"
                 onClick={() => {
                   setActiveFormationId(f.id);
                   setSelectedPlayer(null);
@@ -88,6 +89,7 @@ export default function TacticalBoard({ data, lang }) {
             return (
               <button
                 key={p.id}
+                className="phase-pill"
                 onClick={() => setActivePhase(p.id)}
                 style={{
                   padding: '9px 22px',
@@ -226,8 +228,9 @@ export default function TacticalBoard({ data, lang }) {
               )}
             </svg>
 
-            {/* Coach Dugout Banner on Sideline */}
+            {/* Coach Dugout Banner on Sideline (hidden on small mobile to avoid player overlap) */}
             <div
+              className="pitch-coach-dugout"
               style={{
                 position: 'absolute',
                 bottom: '12px',
@@ -334,6 +337,7 @@ export default function TacticalBoard({ data, lang }) {
                 >
                   {/* Player Token Chip */}
                   <div
+                    className="pitch-player-token"
                     style={{
                       width: isSelected ? '46px' : '38px',
                       height: isSelected ? '46px' : '38px',
@@ -366,6 +370,7 @@ export default function TacticalBoard({ data, lang }) {
 
                   {/* Player Name and Role Label Below */}
                   <div
+                    className="pitch-player-label"
                     style={{
                       marginTop: '6px',
                       background: 'rgba(5, 7, 12, 0.92)',
@@ -393,7 +398,7 @@ export default function TacticalBoard({ data, lang }) {
             width: '100%',
             maxWidth: '1080px',
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
             gap: '28px',
             textAlign: 'left'
           }}

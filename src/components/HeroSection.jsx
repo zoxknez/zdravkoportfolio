@@ -107,7 +107,7 @@ export default function HeroSection({ data, lang, onOpenCV }) {
         {/* Hero Coach Name - Crisp, Regal Typography */}
         <h1
           style={{
-            fontSize: 'clamp(3rem, 6.5vw, 5.6rem)',
+            fontSize: 'clamp(2.1rem, 7vw, 5.6rem)',
             fontWeight: 900,
             lineHeight: 1.05,
             textTransform: 'uppercase',
@@ -399,7 +399,7 @@ export default function HeroSection({ data, lang, onOpenCV }) {
             width: '100%',
             maxWidth: '1240px',
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))',
             gap: '24px'
           }}
         >

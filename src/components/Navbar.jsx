@@ -194,9 +194,10 @@ export default function Navbar({ lang, setLang, onOpenCV }) {
             <span>{lang.toUpperCase()}</span>
           </button>
 
-          {/* Download CV CTA - Sleek Gold Pill */}
+          {/* Download CV CTA - Sleek Gold Pill (hidden on narrow screens to avoid crowding) */}
           <button
             onClick={onOpenCV}
+            className="nav-cv-top-btn"
             style={{
               padding: '7px 18px',
               borderRadius: '9999px',
@@ -342,6 +343,11 @@ export default function Navbar({ lang, setLang, onOpenCV }) {
           }
           #header-call-btn {
             display: inline-flex !important;
+          }
+        }
+        @media (max-width: 580px) {
+          .nav-cv-top-btn {
+            display: none !important;
           }
         }
       `}</style>

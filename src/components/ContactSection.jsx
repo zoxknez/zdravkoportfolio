@@ -77,7 +77,7 @@ export default function ContactSection({ data, lang }) {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
             gap: '32px',
             width: '100%',
             maxWidth: '1120px'
@@ -417,7 +417,7 @@ export default function ContactSection({ data, lang }) {
                   />
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+                <div className="contact-form-row">
                   <input
                     type="email"
                     required

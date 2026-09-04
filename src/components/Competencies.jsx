@@ -35,7 +35,7 @@ export default function Competencies({ data, lang }) {
             width: '100%',
             maxWidth: '1240px',
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
             gap: '24px'
           }}
         >

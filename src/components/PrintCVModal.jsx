@@ -180,7 +180,7 @@ export default function PrintCVModal({ data, lang, onClose }) {
           </div>
 
           {/* Licences & Education */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+          <div className="cv-columns-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
             <div>
               <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--gold-light)', marginBottom: '10px' }}>
                 {lang === 'sr' ? 'LICENCE' : 'LICENCES'}
