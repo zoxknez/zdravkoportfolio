@@ -48,6 +48,8 @@ export default function TacticalBoard({ data, lang }) {
             return (
               <button
                 key={f.id}
+                type="button"
+                aria-pressed={isActive}
                 className="formation-pill"
                 onClick={() => {
                   setActiveFormationId(f.id);
@@ -89,6 +91,8 @@ export default function TacticalBoard({ data, lang }) {
             return (
               <button
                 key={p.id}
+                type="button"
+                aria-pressed={isPhaseActive}
                 className="phase-pill"
                 onClick={() => setActivePhase(p.id)}
                 style={{
@@ -319,8 +323,11 @@ export default function TacticalBoard({ data, lang }) {
               const isSelected = selectedPlayer?.num === p.num;
 
               return (
-                <div
+                <button
+                  type="button"
                   key={p.num}
+                  aria-label={p.num + ' · ' + p.name}
+                  aria-pressed={isSelected}
                   onClick={() => setSelectedPlayer(p)}
                   style={{
                     position: 'absolute',
@@ -332,11 +339,13 @@ export default function TacticalBoard({ data, lang }) {
                     alignItems: 'center',
                     cursor: 'pointer',
                     transition: 'all 0.65s cubic-bezier(0.34, 1.56, 0.64, 1)',
-                    zIndex: isSelected ? 30 : 15
+                    zIndex: isSelected ? 30 : 15,
+                    border: 0,
+                    background: 'none'
                   }}
                 >
                   {/* Player Token Chip */}
-                  <div
+                  <span
                     className="pitch-player-token"
                     style={{
                       width: isSelected ? '46px' : '38px',
@@ -366,10 +375,10 @@ export default function TacticalBoard({ data, lang }) {
                     }}
                   >
                     {p.num}
-                  </div>
+                  </span>
 
                   {/* Player Name and Role Label Below */}
-                  <div
+                  <span
                     className="pitch-player-label"
                     style={{
                       marginTop: '6px',
@@ -385,8 +394,8 @@ export default function TacticalBoard({ data, lang }) {
                     }}
                   >
                     {p.role} • {p.name.split(' ')[0]}
-                  </div>
-                </div>
+                  </span>
+                </button>
               );
             })}
           </div>

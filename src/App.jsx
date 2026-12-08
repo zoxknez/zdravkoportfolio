@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { coachData } from './data/coachData';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
@@ -16,11 +16,13 @@ export default function App() {
   const [lang, setLang] = useState('sr');
   const [isCVOpen, setIsCVOpen] = useState(false);
 
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+
   const currentData = coachData[lang] || coachData.sr;
 
   return (
     <div className="portfolio-root" style={{ minHeight: '100vh', position: 'relative' }}>
-      {/* Top Fixed Navbar */}
+      <a className="coach-skip btn-gold" href="#main-content">{lang === 'sr' ? 'Pređite na sadržaj' : 'Skip to content'}</a>
       <Navbar
         lang={lang}
         setLang={setLang}
@@ -28,7 +30,7 @@ export default function App() {
       />
 
       {/* Main Content Sections */}
-      <main>
+      <main id="main-content">
         {/* 1. Hero with 3D Three.js Soccer Ball & Stats */}
         <HeroSection
           data={currentData}

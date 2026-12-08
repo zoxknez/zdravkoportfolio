@@ -1,15 +1,26 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { X, Printer, Download, Award, Shield, Phone, Mail, MapPin, CheckCircle2 } from 'lucide-react';
 
 export default function PrintCVModal({ data, lang, onClose }) {
   const { hero, about, experience, licenses, competencies, contact } = data;
+
+  const dialog = useRef(null);
+  useEffect(() => {
+    const opener = document.activeElement;
+    const element = dialog.current;
+    element.showModal();
+    return () => {
+      if (element.open) element.close();
+      opener?.focus();
+    };
+  }, []);
 
   const handlePrint = () => {
     window.print();
   };
 
   return (
-    <div className="modal-overlay" onClick={onClose} style={{ zIndex: 1100 }}>
+    <dialog className="coach-cv-dialog" ref={dialog} aria-label={lang === 'sr' ? 'Biografija za štampu' : 'Printable CV'} onCancel={event => { event.preventDefault(); onClose(); }} onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
       <div
         onClick={(e) => e.stopPropagation()}
         style={{
@@ -56,6 +67,8 @@ export default function PrintCVModal({ data, lang, onClose }) {
             </button>
 
             <button
+              type="button"
+              aria-label={lang === 'sr' ? 'Zatvorite CV' : 'Close CV'}
               onClick={onClose}
               style={{
                 background: 'rgba(255,255,255,0.06)',
