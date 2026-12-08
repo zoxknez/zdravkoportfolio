@@ -251,6 +251,6 @@ export default function PrintCVModal({ data, lang, onClose }) {
           }
         }
       `}</style>
-    </div>
+    </dialog>
   );
 }
