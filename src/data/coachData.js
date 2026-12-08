@@ -146,7 +146,7 @@ export const coachData = {
           type: "Elitna omladinska škola",
           tier: "Omladinske lige Srbije",
           color: "#E21A22",
-          badgeType: "zvezda",
+          badgeType: "zvezda-fk",
           description: "Rad u jednoj od najcenjenijih fudbalskih akademija u regionu. Razvoj talentovanih igrača, usvajanje pobedničkog mentaliteta i moderna taktička obuka."
         },
         {
@@ -438,7 +438,7 @@ export const coachData = {
           type: "Elite Youth Academy",
           tier: "National Youth League",
           color: "#E21A22",
-          badgeType: "zvezda",
+          badgeType: "zvezda-fk",
           description: "Coaching in one of the premier player development academies in Europe. Fostering tactical maturity, winning ethos and technical excellence."
         },
         {

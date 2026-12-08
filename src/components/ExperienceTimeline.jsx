@@ -7,6 +7,7 @@ export default function ExperienceTimeline({ data, lang }) {
 
   const clubCrestMap = {
     'zvezda': '/images/crests/zvezda-crest.png',
+    'zvezda-fk': '/images/crests/zvezda-fk-crest.png',
     'cukaricki': '/images/crests/cukaricki-crest.png',
     'fss': '/images/crests/srbija-crest.png',
     'china': '/images/crests/liaoning-crest.png',
@@ -16,13 +17,13 @@ export default function ExperienceTimeline({ data, lang }) {
 
   const filters = lang === 'sr' ? [
     { id: 'all', label: 'Svi Angažmani (7)' },
-    { id: 'zvezda', label: 'FK Crvena Zvezda' },
+    { id: 'zvezda', label: 'Crvena zvezda (ŽFK i FK)' },
     { id: 'senior', label: 'Seniorski Nivo (Šef Stručnog Štaba)' },
     { id: 'youth', label: 'Omladinske Akademije' },
     { id: 'china', label: 'Internacionalno (Kina)' }
   ] : [
     { id: 'all', label: 'All Appointments (7)' },
-    { id: 'zvezda', label: 'Red Star Belgrade' },
+    { id: 'zvezda', label: 'Red Star Belgrade (women & men)' },
     { id: 'senior', label: 'Senior Head Coach' },
     { id: 'youth', label: 'Elite Youth Academies' },
     { id: 'china', label: 'International (China)' }
@@ -30,7 +31,7 @@ export default function ExperienceTimeline({ data, lang }) {
 
   const filteredItems = experience.items.filter((item) => {
     if (filter === 'all') return true;
-    if (filter === 'zvezda') return item.badgeType === 'zvezda';
+    if (filter === 'zvezda') return ['zvezda', 'zvezda-fk'].includes(item.badgeType);
     if (filter === 'china') return item.badgeType === 'china';
     if (filter === 'senior') return item.type.toLowerCase().includes('senior') || item.role.toLowerCase().includes('šef') || item.role.toLowerCase().includes('head');
     if (filter === 'youth') return item.type.toLowerCase().includes('omladin') || item.type.toLowerCase().includes('youth') || item.role.toLowerCase().includes('mlađih');
@@ -99,7 +100,7 @@ export default function ExperienceTimeline({ data, lang }) {
         >
           {filteredItems.map((item, idx) => {
             const isCurrent = item.period.includes('2026');
-            const crestImg = clubCrestMap[item.badgeType] || clubCrestMap['zvezda'];
+            const crestImg = clubCrestMap[item.badgeType];
 
             return (
               <div
@@ -146,30 +147,11 @@ export default function ExperienceTimeline({ data, lang }) {
                       <span>{item.period}</span>
                     </div>
 
-                    {/* Authentic Club Crest Emblem in Top Right */}
-                    <div
-                      style={{
-                        width: '42px',
-                        height: '42px',
-                        borderRadius: '10px',
-                        background: 'rgba(0, 0, 0, 0.5)',
-                        border: '1px solid var(--border-glass)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        overflow: 'hidden'
-                      }}
-                    >
-                      <img
-                        src={crestImg}
-                        alt={item.club}
-                        style={{
-                          maxHeight: '36px',
-                          maxWidth: '36px',
-                          objectFit: 'contain'
-                        }}
-                      />
-                    </div>
+                    {crestImg && (
+                      <span className="coach-club-crest timeline-crest">
+                        <img src={crestImg} alt="" width="40" height="40" loading="lazy" />
+                      </span>
+                    )}
                   </div>
 
                   {/* Club Name */}

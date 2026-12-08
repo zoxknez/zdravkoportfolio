@@ -125,3 +125,33 @@ body { background: #0b0e0d; }
 
 .coach-hero-actions .btn-gold { box-shadow:0 4px 18px #d9bb7726; }
 .section-wrapper { padding-block:clamp(52px,7vw,102px); }
+
+
+/* Give authentic crests a consistent neutral field without changing their colors. */
+.coach-clubs { grid-template-columns: 1fr; gap: 12px; }
+.coach-clubs ul { gap: 10px; }
+.coach-clubs li {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  gap: 8px;
+  padding: 11px 4px;
+  min-width: 0;
+  border: 1px solid #c4af7933;
+  border-radius: 8px;
+  background: #182119;
+  font-size: .79rem;
+}
+.coach-club-crest {
+  display: grid;
+  place-items: center;
+  inline-size: 58px;
+  block-size: 58px;
+  flex: none;
+  border-radius: 8px;
+  background: #f2eee4;
+  border: 1px solid #f7eedb;
+}
+.coach-club-crest img { display: block; object-fit: contain; }
+.timeline-crest { inline-size: 50px; block-size: 50px; }

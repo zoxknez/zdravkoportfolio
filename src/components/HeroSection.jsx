@@ -2,12 +2,12 @@ import React from 'react';
 import { ArrowDown, ArrowUpRight, Award, FileText } from 'lucide-react';
 
 const clubs = [
-  ['Crvena zvezda', 'zvezda'],
+  ['ŽFK Crvena zvezda', 'zvezda'],
   ['Čukarički', 'cukaricki'],
   ['Fudbalski savez Srbije', 'srbija'],
   ['Liaoning Tieren', 'liaoning'],
   ['Radnički Zrenjanin', 'radnicki'],
-  ['Sloboda N.K.', 'sloboda']
+  ['Sloboda Novi Kozarci', 'sloboda']
 ];
 
 export default function HeroSection({ data, lang, onOpenCV }) {
@@ -34,7 +34,7 @@ export default function HeroSection({ data, lang, onOpenCV }) {
         </div>
         <div className="coach-clubs">
           <p>{sr ? 'Klubovi i savezi' : 'Clubs and associations'}</p>
-          <ul>{clubs.map(([name, image]) => <li key={image}><img src={'/images/crests/' + image + '-crest.png'} alt="" width="34" height="34" /><span>{name}</span></li>)}</ul>
+          <ul>{clubs.map(([name, image]) => <li key={image}><span className="coach-club-crest"><img src={'/images/crests/' + image + '-crest.png'} alt="" width="48" height="48" /></span><span>{name}</span></li>)}</ul>
         </div>
       </div>
     </section>
